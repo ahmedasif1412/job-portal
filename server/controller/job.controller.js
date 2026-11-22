@@ -9,7 +9,9 @@ export const createJob = async (req, res) => {
 
     const { title, company, location, description } = req.body;
     if (!title || !company) {
-      return res.status(400).json({ message: "Title and company are required" });
+      return res
+        .status(400)
+        .json({ message: "Title and company are required" });
     }
 
     const job = await jobs.create({
@@ -27,7 +29,9 @@ export const createJob = async (req, res) => {
 
 export const getJobs = async (req, res) => {
   try {
-    const allJobs = await jobs.find().sort({ createdAt: -1 });
+    // recruiters only see their own jobs, seekers see all jobs
+    const filter = req.role === "recruiter" ? { postedBy: req.userId } : {};
+    const allJobs = await jobs.find(filter).sort({ createdAt: -1 });
     return res.json(allJobs);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -59,12 +63,20 @@ export const applyToJob = async (req, res) => {
     const job = await jobs.findById(id);
     if (!job) return res.status(404).json({ message: "Job not found" });
 
-    const alreadyApplied = await applications.findOne({ job: id, user: req.userId });
+    const alreadyApplied = await applications.findOne({
+      job: id,
+      user: req.userId,
+    });
     if (alreadyApplied) {
-      return res.status(400).json({ message: "You already applied to this job" });
+      return res
+        .status(400)
+        .json({ message: "You already applied to this job" });
     }
 
-    const application = await applications.create({ job: id, user: req.userId });
+    const application = await applications.create({
+      job: id,
+      user: req.userId,
+    });
     await application.populate("job");
     return res.status(201).json(application);
   } catch (error) {

@@ -49,15 +49,35 @@ function Dashboard() {
 
       {user.role === "recruiter" && (
         <form onSubmit={handlePost} className="job-form">
-          <input name="title" placeholder="Job title" value={form.title} onChange={handleChange} />
-          <input name="company" placeholder="Company" value={form.company} onChange={handleChange} />
-          <input name="location" placeholder="Location" value={form.location} onChange={handleChange} />
-          <textarea name="description" placeholder="Description" value={form.description} onChange={handleChange} />
+          <input
+            name="title"
+            placeholder="Job title"
+            value={form.title}
+            onChange={handleChange}
+          />
+          <input
+            name="company"
+            placeholder="Company"
+            value={form.company}
+            onChange={handleChange}
+          />
+          <input
+            name="location"
+            placeholder="Location"
+            value={form.location}
+            onChange={handleChange}
+          />
+          <textarea
+            name="description"
+            placeholder="Description"
+            value={form.description}
+            onChange={handleChange}
+          />
           <button type="submit">Post Job</button>
         </form>
       )}
 
-      <h2>All Jobs</h2>
+      <h2>{user.role === "recruiter" ? "My Posted Jobs" : "All Jobs"}</h2>
       <ul className="job-list">
         {jobs.map((job) => (
           <JobItem key={job._id} job={job} />
