@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/authSlice";
 import { loadJobs, loadApplications, createJob } from "../store/jobSlice";
 import JobItem from "./JobItem";
+import ResumeUpload from "./ResumeUpload";
+import JobSearch from "./JobSearch";
 
 const emptyForm = { title: "", company: "", location: "", description: "" };
 
@@ -76,7 +78,8 @@ function Dashboard() {
           <button type="submit">Post Job</button>
         </form>
       )}
-
+      {user.role === "seeker" && <ResumeUpload />}
+      <JobSearch />
       <h2>{user.role === "recruiter" ? "My Posted Jobs" : "All Jobs"}</h2>
       <ul className="job-list">
         {jobs.map((job) => (

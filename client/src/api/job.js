@@ -87,3 +87,55 @@ export const getMyApplications = async () => {
 
   return data;
 };
+
+export const retryJobAnalysis = async (id) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(`${BASE_URL}/${id}/enrich`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Something went wrong");
+  }
+
+  return data;
+};
+
+export const getJobApplicants = async (id) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(`${BASE_URL}/${id}/applicants`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Something went wrong");
+  }
+
+  return data;
+};
+
+export const searchJobsApi = async (query) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(
+    `${BASE_URL}/search?q=${encodeURIComponent(query)}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Something went wrong");
+  }
+
+  return data;
+};

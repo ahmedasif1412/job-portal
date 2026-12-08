@@ -73,3 +73,149 @@
 .job-item button {
   margin-right: 5px;
 }
+
+/* ---------- AI details on a job card ---------- */
+.job-ai {
+  margin: 10px 0;
+}
+
+.job-ai-summary {
+  font-style: italic;
+  color: #444;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.job-tag {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.job-skill {
+  background: #ecfdf5;
+  color: #065f46;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.job-ai-status {
+  color: #666;
+  font-size: 14px;
+}
+
+/* ---------- Resume upload box ---------- */
+.resume-box {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 20px 0;
+}
+
+.resume-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.resume-note {
+  color: #666;
+  font-size: 14px;
+}
+
+.resume-success {
+  color: #065f46;
+}
+
+/* ---------- Applicants list (recruiter) ---------- */
+.applicants-box {
+  margin: 10px 0;
+}
+
+.applicant-list {
+  list-style: none;
+  padding: 0;
+}
+
+.applicant-item {
+  border-top: 1px solid #ddd;
+  padding: 8px 0;
+}
+
+.applicant-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.applicant-status {
+  color: #666;
+  font-size: 14px;
+}
+
+.applicants-note {
+  color: #666;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.score-badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.score-high {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.score-mid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.score-low {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.job-skill-missing {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* ---------- Job search ---------- */
+.search-box {
+  margin: 20px 0;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 6px;
+}
+
+.search-note {
+  color: #666;
+  font-size: 14px;
+}

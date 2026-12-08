@@ -10,6 +10,7 @@ import {
   removeJob,
   applyToJob,
   getMyApplications,
+  retryJobAnalysis,
 } from "../api/job";
 import { logout } from "./authSlice";
 
@@ -30,11 +31,28 @@ export const apply = createAsyncThunk("jobs/apply", async (id) => {
   return await applyToJob(id);
 });
 
-export const loadApplications = createAsyncThunk("jobs/loadApplications", async () => {
-  return await getMyApplications();
-});
+export const loadApplications = createAsyncThunk(
+  "jobs/loadApplications",
+  async () => {
+    return await getMyApplications();
+  },
+);
 
-const allThunks = [loadJobs, createJob, deleteJob, apply, loadApplications];
+export const retryAnalysis = createAsyncThunk(
+  "jobs/retryAnalysis",
+  async (id) => {
+    return await retryJobAnalysis(id);
+  },
+);
+
+const allThunks = [
+  loadJobs,
+  createJob,
+  deleteJob,
+  apply,
+  loadApplications,
+  retryAnalysis,
+];
 
 const jobSlice = createSlice({
   name: "jobs",
@@ -56,6 +74,10 @@ const jobSlice = createSlice({
       })
       .addCase(loadApplications.fulfilled, (state, action) => {
         state.applications = action.payload;
+      })
+      .addCase(retryAnalysis.fulfilled, (state, action) => {
+        const index = state.jobs.findIndex((j) => j._id === action.payload._id);
+        if (index !== -1) state.jobs[index] = action.payload;
       })
       // when someone logs out, clear their data from the store
       .addCase(logout, (state) => {
